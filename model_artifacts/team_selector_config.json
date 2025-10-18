@@ -1,0 +1,21 @@
+{
+  "team_size": 11,
+  "max_budget": 100,
+  "max_from_one_team": 7,
+  "role_limits": {
+    "BAT": [
+      3,
+      6
+    ],
+    "AR": [
+      1,
+      6
+    ],
+    "BOWL": [
+      3,
+      6
+    ]
+  },
+  "shift_value": 7.0,
+  "model_path": "../model_artifacts/ProductUI_Model_Improved.pkl"
+}

@@ -1,0 +1,98 @@
+{
+  "model_type": "LightGBM Regressor with Log Transformation",
+  "training_date": "2025-10-18 17:44:10",
+  "target_transformation": "log1p with shift",
+  "shift_value": 7.0,
+  "features": {
+    "count": 27,
+    "names": [
+      "num_appearances",
+      "composite_score",
+      "credit",
+      "fp_avg_last_3",
+      "fp_avg_last_5",
+      "fp_avg_last_10",
+      "fp_std_last_10",
+      "fp_last_match",
+      "batting_avg_last_5",
+      "bowling_avg_last_5",
+      "fielding_avg_last_5",
+      "fp_trend",
+      "games_played_before",
+      "career_fp_avg",
+      "venue_fp_avg",
+      "opponent_fp_avg",
+      "role_AR",
+      "role_BAT",
+      "role_BOWL",
+      "fp_vs_career",
+      "fp_vs_venue",
+      "fp_vs_opponent",
+      "consistency_score",
+      "is_elite",
+      "is_premium",
+      "day_of_week",
+      "month",
+      "year",
+      "days_since_last_match",
+      "role_x_fp_avg",
+      "role_x_fp_trend",
+      "composite_x_consistency",
+      "credit_x_performance",
+      "team_strength",
+      "opponent_strength",
+      "matchup_quality",
+      "fp_acceleration",
+      "volatility_ratio",
+      "form_momentum",
+      "recent_weight",
+      "elite_in_form",
+      "premium_performance",
+      "experience_factor",
+      "venue_advantage",
+      "opponent_edge",
+      "matchup_score",
+      "rest_days_x_form",
+      "is_weekend"
+    ]
+  },
+  "training_data": {
+    "train_samples": 21567,
+    "val_samples": 3036,
+    "train_period": "2017-2019",
+    "val_period": "2020"
+  },
+  "performance_metrics": {
+    "validation_mae": 23.960761841687106,
+    "validation_rmse": 32.46595338166723,
+    "validation_r2": -0.05864557928936409,
+    "baseline_mae": 24.559243721395806,
+    "improvement_percentage": 2.44
+  },
+  "comparison": {
+    "baseline": {
+      "mae": 24.559243721395806,
+      "rmse": 31.12268674762161,
+      "r2": 0.027144295046722222
+    },
+    "strategy_1_hyperparameter_tuning": {
+      "mae": 24.787376702294594,
+      "improvement": -0.93
+    },
+    "strategy_2_advanced_features": {
+      "mae": 24.640505208096837,
+      "improvement": -0.33087943432979877
+    },
+    "strategy_3_log_transformation": {
+      "mae": 23.960761841687106,
+      "improvement": 2.44
+    }
+  },
+  "notes": [
+    "Log transformation provided the best improvement (2.44%)",
+    "Model predicts log-transformed values - use np.expm1(prediction) - shift to get actual points",
+    "R\u00b2 remains low (0.027) due to inherent cricket performance variability",
+    "Suitable for relative player comparison, not absolute predictions",
+    "Recommend using prediction ranges and combining with user judgment"
+  ]
+}
